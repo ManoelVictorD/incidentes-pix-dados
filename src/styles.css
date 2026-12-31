@@ -301,8 +301,8 @@
   ::selection { background: Highlight; color: HighlightText; }
 }
 
-/* Variante dados: série em canvas e barra fixa de leitura. */
-.topo { position: sticky; top: 0; z-index: 10; }
+/* Variante dados: série em canvas. O topo é hero alto, sem sticky:
+   fixo ele cobria o conteúdo e interceptava cliques (gate A39). */
 .serie-canvas { width: 100%; max-width: 22.5rem; border-bottom: 3px solid var(--primaria); }
 
 /* Link de pular para o conteudo: invisivel ate receber foco. */
