@@ -8,7 +8,7 @@ import { lerParametros } from './lib/validators.js';
 import { apagarCaso, exportarCasos, importarCasos, lerCasos, salvarCaso } from './lib/store.js';
 import { montarRelatorio } from './lib/relatorio.js';
 import { atualizarSelo, pedirPersistencia, registrarSyncPeriodico } from './lib/pwa.js';
-import { montarErros, montarResultado, montarSalvos } from './ui.js';
+import { montarCarregando, montarErros, montarResultado, montarSalvos } from './ui.js';
 import { montarExtra } from './extra-ui.js';
 
 const doc = document;
@@ -118,9 +118,11 @@ doc.querySelector('#botao-exportar')?.addEventListener('click', () => {
 doc.querySelector('#arquivo-importar')?.addEventListener('change', async (evento) => {
   const arquivo = /** @type {any} */ (evento.target).files?.[0];
   if (!arquivo) return;
+  salvosEl.replaceChildren(montarCarregando(doc, 'Carregando o arquivo de conferências importado...'));
   const texto = await arquivo.text();
   const importado = importarCasos(texto);
   if (!importado.ok) {
+    renderizarSalvos();
     avisar(importado.erro);
     return;
   }

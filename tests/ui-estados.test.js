@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { avaliar } from '../src/lib/regras.js';
 import { EXEMPLO } from '../src/lib/dados.js';
-import { montarErros, montarResultado, montarSalvos } from '../src/ui.js';
+import { montarCarregando, montarErros, montarResultado, montarSalvos } from '../src/ui.js';
 import { montarRelatorio } from '../src/lib/relatorio.js';
 
 describe('ui do resultado', () => {
@@ -63,5 +63,16 @@ describe('ui do resultado', () => {
     expect(texto).toContain('31/03/2027');
     expect(montarRelatorio(EXEMPLO, null)).toBe('');
     expect(montarRelatorio(EXEMPLO, { ok: false })).toBe('');
+  });
+});
+
+describe('estado carregando da importacao', () => {
+  it('carregando anuncia status ocupado e vazio e erro seguem cobertos', () => {
+    const carregando = montarCarregando(document, 'Carregando o arquivo de conferências importado...');
+    expect(carregando.getAttribute('role')).toBe('status');
+    expect(carregando.getAttribute('aria-busy')).toBe('true');
+    expect(carregando.textContent).toContain('Carregando');
+    expect(montarSalvos(document, []).textContent).toContain('Nenhuma conferência salva');
+    expect(montarErros(document, ['Falta responder X']).getAttribute('role')).toBe('alert');
   });
 });

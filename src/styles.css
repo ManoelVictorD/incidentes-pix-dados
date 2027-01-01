@@ -323,3 +323,6 @@
   padding: var(--espaco-1, 0.5rem);
   z-index: 10;
 }
+
+/* Estado carregando da importacao: mesma caixa do vazio, sem salto de layout. */
+.carregando { border: 1.5px dashed var(--primaria, #9b2226); border-radius: 0.75rem; padding: 1rem; font-weight: 700; }

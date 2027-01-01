@@ -116,6 +116,13 @@ export function montarSalvos(doc, casos, callbacks = {}) {
   return raiz;
 }
 
+export function montarCarregando(doc, mensagem) {
+  const caixa = el(doc, 'p', 'carregando', mensagem || 'Carregando as conferências salvas neste aparelho...');
+  caixa.setAttribute('role', 'status');
+  caixa.setAttribute('aria-busy', 'true');
+  return caixa;
+}
+
 export function montarErros(doc, erros) {
   const caixa = el(doc, 'div', 'erros');
   caixa.setAttribute('role', 'alert');

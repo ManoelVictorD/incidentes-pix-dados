@@ -34,3 +34,20 @@ Aplicação web estática (PWA) servida no GitHub Pages, sem backend, sem conta,
 ## Canario
 
 - **Canary token (A49) plantado em 31/12/2026:** https://dyjszw0dtk514d7s0kjneu5h7.canarytokens.com/ - tripwire de detecção. Não acesse: o acesso dispara alerta ao mantenedor, por desenho.
+
+## Cobertura por catalogo de ameacas (A57 a A64)
+
+Matriz viva deste produto estatico de dados publicos, revisada em
+31/12/2026. Cobertura absoluta nao e declarada: cada linha nomeia o
+controle real ou a superficie inexistente.
+
+| Item | Leitura neste repositorio | Evidencia |
+|---|---|---|
+| A57 catalogo autoritativo | Ameacas da tabela acima cruzadas com o catalogo da baseline: XSS, link forjado, dado local, frescor, framing e supply chain | Esta secao e a tabela de ameacas |
+| A58 ASVS por risco | Nivel 1 do ASVS para pagina estatica sem conta: validacao de entrada, codificacao de saida e CSP | `src/lib/validators.js`, `tests/static.test.js` |
+| A59 LLM, agente e MCP | N/A por superficie inexistente: nao ha modelo, agente nem ferramenta MCP neste produto, so regras deterministicas | `src/lib/regras.js` e `src/lib/extra.js` |
+| A60 KEV e inventario diario | Dependencias vigiadas por Dependabot, npm audit e Trivy no CI; alerta novo entra na fila da mesma passada | Workflows do CI e `package-lock.json` |
+| A61 SLSA e proveniencia | Release com SBOM e atestacao do GitHub; actions fixadas por SHA com lockfile | `.github/workflows/release.yml`, `actions.lock` |
+| A62 superficies cloud, IoT, mobile e desktop | So web estatica e PWA instalavel; sem nuvem propria, sem hardware, sem aplicativo desktop | `public/manifest.webmanifest`, `public/sw.js` |
+| A63 humano e social | Aviso ao atingido so pelo aplicativo do banco e declarado na tela; a ferramenta nao pede senha, CPF nem cartao | `docs/PRODUTO.md`, nota do caso Neon em `src/lib/extra.js` |
+| A64 deteccao e resposta exercitada | Canario A49 plantado, plano de incidente e runbook de operacao com rollback da publicacao | `docs/INCIDENT-RESPONSE.md`, `docs/RUNBOOK.md` |
