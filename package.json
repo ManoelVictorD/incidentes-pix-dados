@@ -1,7 +1,7 @@
 {
   "description": "Dashboard completo nível hard e análise reproduzível dos incidentes com chaves Pix comunicados publicamente desde 2020: sétimo caso de 2026 e 27º desde 2020 no caso Neon de 22/12/2026, com séries por ano, distribuição de campos expostos, duração de exposição, rankings por instituição, filtros cruzados, drill-down por caso, tabela exportável, metodologia, qualidade e frescor declarados.",
   "devDependencies": {
-    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/core": "^10.2.0",
     "@stryker-mutator/vitest-runner": "^10.1.1",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
